@@ -1,0 +1,37 @@
+2026-12-05T10:39:43.236-03:00  INFO 7932 --- [estadisticasms] [main] c.c.e.EstadisticasmsApplication          : Starting EstadisticasmsApplication using Java 21.0.10 with PID 7932 (C:\EstadisticasMs-ET\target\classes started by User in C:\EstadisticasMs-ET)
+2026-12-05T10:39:43.294-03:00  INFO 7932 --- [estadisticasms] [main] c.c.e.EstadisticasmsApplication          : No active profile set, falling back to 1 default profile: "default"
+2026-12-05T10:39:45.450-03:00  INFO 7932 --- [estadisticasms] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T10:39:45.588-03:00  INFO 7932 --- [estadisticasms] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 115 ms. Found 1 JPA repository interface.
+2026-12-05T10:39:47.599-03:00  INFO 7932 --- [estadisticasms] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8082 (http)
+2026-12-05T10:39:47.665-03:00  INFO 7932 --- [estadisticasms] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-05T10:39:47.677-03:00  INFO 7932 --- [estadisticasms] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-05T10:39:47.846-03:00  INFO 7932 --- [estadisticasms] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 4296 ms
+2026-12-05T10:39:48.864-03:00  INFO 7932 --- [estadisticasms] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-05T10:39:49.145-03:00  INFO 7932 --- [estadisticasms] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-12-05T10:39:50.721-03:00  INFO 7932 --- [estadisticasms] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T10:39:50.837-03:00  INFO 7932 --- [estadisticasms] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-05T10:39:51.116-03:00  INFO 7932 --- [estadisticasms] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.mariadb.jdbc.Connection@2bc2e022
+2026-12-05T10:39:51.120-03:00  INFO 7932 --- [estadisticasms] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-05T10:39:51.203-03:00  WARN 7932 --- [estadisticasms] [main] org.hibernate.orm.core                   : HHH000511: The 10.4.32 version for [org.hibernate.dialect.MariaDBDialect] is no longer supported, hence certain features may not work properly.The minimum supported version is 10.6.0. Check the community dialects project for available legacy versions.
+2026-12-05T10:39:51.285-03:00  INFO 7932 --- [estadisticasms] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mariadb://localhost/db_estadisticas]
+	Database driver: MariaDB Connector/J
+	Database dialect: MariaDBDialect
+	Database version: 10.4.32
+	Default catalog/schema: db_estadisticas/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-05T10:39:53.457-03:00  INFO 7932 --- [estadisticasms] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T10:39:53.572-03:00  INFO 7932 --- [estadisticasms] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T10:39:53.771-03:00  INFO 7932 --- [estadisticasms] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-05T10:39:54.225-03:00  WARN 7932 --- [estadisticasms] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-05T10:39:56.264-03:00  INFO 7932 --- [estadisticasms] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-05T10:39:56.593-03:00  INFO 7932 --- [estadisticasms] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8082 (http) with context path '/'
+2026-12-05T10:39:56.676-03:00  INFO 7932 --- [estadisticasms] [main] c.c.e.EstadisticasmsApplication          : Started EstadisticasmsApplication in 15.386 seconds (process running for 16.584)
+2026-12-05T10:50:02.603-03:00  INFO 7932 --- [estadisticasms] [http-nio-8082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-05T10:50:02.604-03:00  INFO 7932 --- [estadisticasms] [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-05T10:50:02.608-03:00  INFO 7932 --- [estadisticasms] [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
