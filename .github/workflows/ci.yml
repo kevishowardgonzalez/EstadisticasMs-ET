@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
   # 1. Pruebas y cobertura JaCoCo (IE3 / IE5)
@@ -38,7 +37,7 @@ jobs:
           name: jacoco-report
           path: target/site/jacoco/
 
- # 2. Analisis de seguridad Snyk (IE5 / IE6)
+  # 2. Analisis de seguridad Snyk (IE5 / IE6)
   security-scan:
     name: Escaneo de Seguridad Snyk
     runs-on: ubuntu-latest
@@ -56,7 +55,7 @@ jobs:
           cache: maven
 
       - name: Instalar Snyk CLI
-        run: npm install -g snyk
+        run: npm install -g --ignore-scripts snyk@1.1295.4
 
       - name: Autenticar y escanear dependencias
         env:
@@ -132,13 +131,16 @@ jobs:
     name: Construccion Docker y Smoke Test
     runs-on: ubuntu-latest
     needs: [test-and-coverage, security-scan, sonarcloud-analysis]
+    permissions:
+      contents: read
+      packages: write
 
     steps:
       - name: Checkout del codigo
         uses: actions/checkout@v4
 
       - name: Iniciar sesion en GitHub Container Registry (GHCR)
-        uses: docker/login-action@v3
+        uses: docker/login-action@74a5d142397b4f367a81961eba4e8cd7edddf772
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
