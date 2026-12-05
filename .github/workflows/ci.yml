@@ -149,6 +149,7 @@ jobs:
       - name: Construir imagen Docker
         run: |
           docker build \
+            -t estadisticas-ms:latest \
             -t estadisticasms-et:latest \
             -t ghcr.io/kevishowardgonzalez/estadisticasms-et:latest \
             -t ghcr.io/kevishowardgonzalez/estadisticasms-et:${{ github.sha }} .
