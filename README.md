@@ -4,19 +4,18 @@ Microservicio REST de estadísticas y métricas diarias desarrollado en **Java 2
 
 ## Documentación Modular y Evidencias
 
-- [Índice Técnico y Estado de Verificación](docs/README.md)
-- [01 · Arquitectura y Topología](docs/01-Arquitectura.md)
-- [02 · Monitoreo, Métricas PromQL y Logging](docs/02-Monitoreo.md)
-- [03 · Seguridad, Calidad y Auditoría Shift-Left](docs/03-Seguridad.md)
-- [04 · Pipeline CI/CD y Orquestación Kubernetes](docs/04-Pipeline-CICD.md)
-- [05 · Guía de Reproducción Local](docs/05-Reproduccion-local.md)
-- [06 · Cierre Técnico y Validaciones](docs/06-Cierre-tecnico.md)
-- [Matriz de Trazabilidad y Evidencias (IE1 – IE6)](docs/evidencia/Matriz-IE1-IE6.md)
+- [Índice Técnico y Estado de Verificación](DocumentacionE3/Readme.md)
+- [01 · Arquitectura y Topología](DocumentacionE3/01-Arquitectura.md)
+- [02 · Monitoreo, Métricas PromQL y Logging](DocumentacionE3/02-Monitoreo.md)
+- [03 · Seguridad, Calidad y Auditoría Shift-Left](DocumentacionE3/03-Seguridad.md)
+- [04 · Pipeline CI/CD y Orquestación Kubernetes](DocumentacionE3/04-Pipeline-CICD.md)
+- [05 · Guía de Reproducción Local](DocumentacionE3/05-Reproduccion-local.md)
+- [06 · Cierre Técnico y Validaciones](DocumentacionE3/06-Cierre-tecnico.md)
+- [Matriz de Trazabilidad y Evidencias (IE1 – IE6)](DocumentacionE3/evidencia/Matriz-IE1-IE6.md)
 
-## Integrantes
+## Integrante
 
 - Kevin Howard González
-- *[Nombre del segundo integrante]*
 
 ---
 
@@ -25,29 +24,29 @@ Microservicio REST de estadísticas y métricas diarias desarrollado en **Java 2
 **Modelo elegido:** GitFlow
 
 ### Justificación Técnica
-Seleccionamos **GitFlow** como estrategia de control de versiones porque:
-* **Separación de entornos:** Aísla el código estable listo para producción (`main`) de la rama de integración continua (`develop`)[cite: 18, 19].
-* **Desarrollo paralelo y seguro:** Permite trabajar nuevas funcionalidades en ramas `feature/*` sin afectar la estabilidad del sistema[cite: 18, 19].
-* **Respuesta rápida ante incidentes:** Habilita ramas `hotfix/*` para corregir fallos críticos en producción de forma aislada y trazable[cite: 18, 19].
+Seleccioné **GitFlow** como estrategia de control de versiones porque:
+- **Separación de entornos:** Aísla el código estable listo para producción (`main`) de la rama de integración continua (`develop`).
+- **Desarrollo paralelo y seguro:** Permite trabajar nuevas funcionalidades en ramas `feature/*` sin afectar la estabilidad del sistema.
+- **Respuesta rápida ante incidentes:** Habilita ramas `hotfix/*` para corregir fallos críticos en producción de forma aislada y trazable.
 
 ---
 
 ## 2. Convenciones de Trabajo y Buenas Prácticas
 
 ### Naming de Ramas
-* `main`: Código probado y estable en producción (protegida mediante reglas de rama y Pull Requests)[cite: 18].
-* `develop`: Rama principal de integración de nuevas funcionalidades[cite: 18].
-* `feature/<descripcion>`: Desarrollo de nuevas capacidades (ej: `feature/observabilidad-prometheus`)[cite: 18].
-* `hotfix/<descripcion>`: Correcciones urgentes sobre producción[cite: 18].
+- `main`: Código probado y estable en producción (protegida mediante reglas de rama y Pull Requests).
+- `develop`: Rama principal de integración de nuevas funcionalidades.
+- `feature/<descripcion>`: Desarrollo de nuevas capacidades (ej: `feature/observabilidad-prometheus`).
+- `hotfix/<descripcion>`: Correcciones urgentes sobre producción.
 
 ### Convención de Commits (Conventional Commits)
-* `feat: <descripción>` — Nueva funcionalidad[cite: 18].
-* `fix: <descripción>` — Corrección de errores[cite: 18].
-* `docs: <descripción>` — Actualización de documentación y evidencias[cite: 18].
-* `ci: <descripción>` — Cambios en workflows de GitHub Actions o configuración DevOps.
+- `feat: <descripción>` — Nueva funcionalidad.
+- `fix: <descripción>` — Corrección de errores.
+- `docs: <descripción>` — Actualización de documentación y evidencias.
+- `ci: <descripción>` — Cambios en workflows de GitHub Actions o configuración DevOps.
 
 ### Estrategia de Revisión y Merge
-1. **Pull Requests obligatorios:** Ningún cambio se integra directamente sobre `main` sin pasar por PR y validaciones automáticas[cite: 18].
+1. **Pull Requests obligatorios:** Ningún cambio se integra directamente sobre `main` sin pasar por PR y validaciones automáticas.
 2. **Checks bloqueantes:** Los pipelines de compilación, pruebas, cobertura **JaCoCo** y **SonarCloud** deben aprobar antes de fusionar.
 
 ---
@@ -56,9 +55,9 @@ Seleccionamos **GitFlow** como estrategia de control de versiones porque:
 
 | Etapa | Alcance Implementado | Artefactos Clave |
 | --- | --- | --- |
-| **EP1 · Control de Versiones y CI Básico** | Estructura GitFlow (`main`, `develop`, `feature/*`, `hotfix/*`), convenciones de commits y primeros workflows automatizados en GitHub Actions[cite: 19]. | `.github/workflows/`, `README.md` |
+| **EP1 · Control de Versiones y CI Básico** | Estructura GitFlow (`main`, `develop`, `feature/*`, `hotfix/*`), convenciones de commits y primeros workflows automatizados en GitHub Actions. | `.github/workflows/`, `README.md` |
 | **EP2 · Contenerización y Orquestación** | Empaquetado multi-etapa con **Docker** (Java 21) y despliegue orquestado mediante manifiestos declarativos de **Kubernetes (`Deployment` y `Service`)** en Amazon EKS. | `Dockerfile`, `k8s/` |
-| **EP3 / ET · Observabilidad y Shift-Left** | Instrumentación con **Spring Boot Actuator + Micrometer**, recolección de métricas en **Prometheus** (`localhost:9090`), logs estructurados (`logs/estadisticas-ms.log`), parches explícitos de seguridad en `pom.xml`, cobertura **JaCoCo** y Quality Gate en **SonarCloud**. | `pom.xml`, `application.properties`, `observabilidad/prometheus.yml`, `docs/` |
+| **EP3 / ET · Observabilidad y Shift-Left** | Instrumentación con **Spring Boot Actuator + Micrometer**, recolección de métricas en **Prometheus** (`localhost:9090`), logs estructurados (`logs/estadisticas-ms.log`), parches explícitos de seguridad en `pom.xml`, cobertura **JaCoCo** y Quality Gate en **SonarCloud**. | `pom.xml`, `application.properties`, `observabilidad/prometheus.yml`, `DocumentacionE3/` |
 
 ---
 
@@ -75,28 +74,23 @@ El flujo automatizado en **GitHub Actions** ejecuta las siguientes etapas de val
 ## 5. Observabilidad y Monitoreo con Prometheus (IE1, IE3, IE4)
 
 El microservicio expone métricas internas y estado de salud a través de **Spring Boot Actuator**:
-* **Salud (`http://localhost:8082/actuator/health`):** Verifica en tiempo real la conexión con **MariaDB** (`db_estadisticas`), espacio en disco y sondas `livenessState` / `readinessState`.
-* **Métricas Prometheus (`http://localhost:8082/actuator/prometheus`):** Recolectadas cada 10 segundos por **Prometheus** (`http://localhost:9090/targets`), permitiendo consultar disponibilidad (`up{job="estadisticasms"}`), tráfico HTTP y errores (`http_server_requests_seconds_count`), CPU (`process_cpu_usage`) y memoria JVM (`jvm_memory_used_bytes`).
-* **Logs operativos:** Persistidos en `logs/estadisticas-ms.log` para trazabilidad de arranque, consultas SQL y excepciones controladas.
+- **Salud (`http://localhost:8082/actuator/health`):** Verifica en tiempo real la conexión con **MariaDB** (`db_estadisticas`), espacio en disco y sondas `livenessState` / `readinessState`.
+- **Métricas Prometheus (`http://localhost:8082/actuator/prometheus`):** Recolectadas cada 10 segundos por **Prometheus** (`http://localhost:9090/targets`), permitiendo consultar disponibilidad (`up{job="estadisticasms"}`), tráfico HTTP y errores (`http_server_requests_seconds_count`), CPU (`process_cpu_usage`) y memoria JVM (`jvm_memory_used_bytes`).
+- **Logs operativos:** Persistidos en `logs/estadisticas-ms.log` para trazabilidad de arranque, consultas SQL y excepciones controladas.
 
 ---
 
 ## 6. Declaración Ética de Uso de Inteligencia Artificial
 
-En cumplimiento con las normativas académicas de la asignatura **DOY0101 - Ingeniería DevOps** y la guía de Bibliotecas Duoc UC[cite: 18], declaramos el uso de **Google Gemini** como herramienta de asistencia técnica para:
-* Depurar errores de entorno local en Windows (configuración de base de datos MariaDB, sintaxis YAML de Prometheus y propiedades de Spring Boot Actuator).
-* Estructurar y estandarizar la documentación modular en Markdown y diagramas Mermaid.
+En cumplimiento con las normativas académicas de la asignatura **DOY0101 - Ingeniería DevOps** y la guía de Bibliotecas Duoc UC, declaro el uso de **Google Gemini** como herramienta de asistencia técnica para:
+- Depurar errores de entorno local en Windows (configuración de base de datos MariaDB, sintaxis YAML de Prometheus y propiedades de Spring Boot Actuator).
+- Estructurar y estandarizar la documentación modular en Markdown y diagramas Mermaid.
 
-Todo el código fuente Java, la lógica de negocio, la configuración de pipelines CI/CD, los manifiestos de despliegue, la ejecución de pruebas y la captura de evidencias fueron desarrollados y validados por los integrantes del equipo.
+Todo el código fuente Java, la lógica de negocio, la configuración de pipelines CI/CD, los manifiestos de despliegue, la ejecución de pruebas y la captura de evidencias fueron desarrollados y validados íntegramente por el autor.
 
 ---
 
-## 7. Reflexiones Individuales
+## 7. Reflexión Individual
 
-> *(Completar esta sección redactada 100% por ustedes sin uso de IA antes de subir el repositorio).*
 
 ### Kevin Howard González
-*[Escribe aquí con tus propias palabras qué aprendiste durante el desarrollo del proyecto, cómo resolviste los problemas de integración/observabilidad y cuál fue tu aporte concreto en el equipo].*
-
-### *[Nombre del segundo integrante]*
-*[Escribe aquí la reflexión personal del segundo integrante del equipo].*

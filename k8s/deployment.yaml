@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: estadisticas-ms
-          image: ghcr.io/kevishowardgonzalez/estadisticas-ms:latest
+          image: ghcr.io/kevishowardgonzalez/estadisticasms-et:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 8082

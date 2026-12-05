@@ -149,9 +149,9 @@ jobs:
       - name: Construir imagen Docker
         run: |
           docker build \
-            -t estadisticas-ms:latest \
-            -t ghcr.io/kevishowardgonzalez/estadisticas-ms:latest \
-            -t ghcr.io/kevishowardgonzalez/estadisticas-ms:${{ github.sha }} .
+            -t estadisticasms-et:latest \
+            -t ghcr.io/kevishowardgonzalez/estadisticasms-et:latest \
+            -t ghcr.io/kevishowardgonzalez/estadisticasms-et:${{ github.sha }} .
 
       - name: Crear credenciales temporales seguras
         run: |
@@ -200,8 +200,8 @@ jobs:
       - name: Publicar imagen Docker en GHCR
         if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
         run: |
-          docker push ghcr.io/kevishowardgonzalez/estadisticas-ms:latest
-          docker push ghcr.io/kevishowardgonzalez/estadisticas-ms:${{ github.sha }}
+          docker push ghcr.io/kevishowardgonzalez/estadisticasms-et:latest
+          docker push ghcr.io/kevishowardgonzalez/estadisticasms-et:${{ github.sha }}
 
   # 5. Despliegue Orquestado en Kubernetes / EKS y Metricas CI/CD (IE2 / IE3)
   deploy-kubernetes:
