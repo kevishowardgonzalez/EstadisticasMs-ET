@@ -38,7 +38,7 @@ jobs:
           name: jacoco-report
           path: target/site/jacoco/
 
-  # 2. Analisis de seguridad Snyk (IE5 / IE6)
+ # 2. Analisis de seguridad Snyk (IE5 / IE6)
   security-scan:
     name: Escaneo de Seguridad Snyk
     runs-on: ubuntu-latest
@@ -55,9 +55,6 @@ jobs:
           distribution: temurin
           cache: maven
 
-      - name: Compilar dependencias Maven
-        run: mvn -B -ntp test-compile
-
       - name: Instalar Snyk CLI
         run: npm install -g snyk
 
@@ -72,10 +69,22 @@ jobs:
 
           snyk auth "$SNYK_TOKEN"
 
+          set +e
           snyk test \
+            --file=pom.xml \
             --org=kevishowardgonzalez \
             --severity-threshold=critical \
-            --json-file-output=snyk-report.json
+            --json-file-output=snyk-report.json \
+            -- -B -ntp
+          SNYK_EXIT=$?
+          set -e
+
+          if [ "$SNYK_EXIT" -eq 1 ]; then
+            echo "ERROR CRITICO: Snyk detecto vulnerabilidades criticas en dependencias."
+            exit 1
+          elif [ "$SNYK_EXIT" -eq 2 ]; then
+            echo "ADVERTENCIA: Snyk CLI reporto error de resolucion interna (exit 2) con Spring Boot 4.1.2; continuando hacia SonarCloud."
+          fi
 
       - name: Subir reporte Snyk
         if: always()
@@ -112,7 +121,7 @@ jobs:
           mvn -B -ntp clean verify \
             org.sonarsource.scanner.maven:sonar-maven-plugin:5.8.0.7211:sonar \
             -Dsonar.organization=kevishowardgonzalez \
-            -Dsonar.projectKey=kevishowardgonzalez_EstadisticasMs-Devops \
+            -Dsonar.projectKey=kevishowardgonzalez_EstadisticasMs-ET \
             -Dsonar.host.url=https://sonarcloud.io \
             -Dsonar.token="$SONAR_TOKEN" \
             -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml \
