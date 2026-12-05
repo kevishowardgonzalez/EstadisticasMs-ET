@@ -33,7 +33,7 @@
 
         <!-- SonarCloud -->
         <sonar.organization>kevishowardgonzalez</sonar.organization>
-        <sonar.projectKey>kevishowardgonzalez_EstadisticasMs-Devops</sonar.projectKey>
+<sonar.projectKey>kevishowardgonzalez_EstadisticasMs-ET</sonar.projectKey>
         <sonar.coverage.jacoco.xmlReportPaths>
             ${project.build.directory}/site/jacoco/jacoco.xml
         </sonar.coverage.jacoco.xmlReportPaths>
