@@ -29,6 +29,15 @@ Seleccioné **GitFlow** como estrategia de control de versiones porque:
 - **Desarrollo paralelo y seguro:** Permite trabajar nuevas funcionalidades en ramas `feature/*` sin afectar la estabilidad del sistema.
 - **Respuesta rápida ante incidentes:** Habilita ramas `hotfix/*` para corregir fallos críticos en producción de forma aislada y trazable.
 
+
+
+### Comparativa frente a otros enfoques (TBD y GitHub Flow)
+| Criterio | GitFlow (Elegido) | Trunk-Based Development (TBD) | GitHub Flow |
+| :--- | :--- | :--- | :--- |
+| **Estructura** | `main`, `develop`, `feature/*`, `hotfix/*`. | Rama única (`main` / `trunk`) con ramas de vida muy corta. | `main` + ramas `feature/*` directas. |
+| **Control de Calidad** | Valida primero en `develop` y exige Quality Gates estrictos antes de promover a `main`. | Depende de *feature flags* maduros para evitar código incompleto en producción. | Menos aislamiento previo si convergen varias funcionalidades simultáneas. |
+| **Por qué se eligió** | Garantiza trazabilidad auditada por Pull Requests y protege `main` con Rulesets antes de desplegar a GHCR/Kubernetes. | Descartado por priorizar velocidad de entrega directa sobre la separación formal entre integración y producción. | Descartado al requerir un ambiente de integración dedicado (`develop`) para pruebas y Smoke Tests previos.  . 
+
 ---
 
 ## 2. Convenciones de Trabajo y Buenas Prácticas
