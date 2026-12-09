@@ -23,11 +23,12 @@ Microservicio REST de estadísticas y métricas diarias desarrollado en **Java 2
 
 **Modelo elegido:** GitFlow
 
-### Justificación Técnica
-Seleccioné **GitFlow** como estrategia de control de versiones porque:
-- **Separación de entornos:** Aísla el código estable listo para producción (`main`) de la rama de integración continua (`develop`).
-- **Desarrollo paralelo y seguro:** Permite trabajar nuevas funcionalidades en ramas `feature/*` sin afectar la estabilidad del sistema.
-- **Respuesta rápida ante incidentes:** Habilita ramas `hotfix/*` para corregir fallos críticos en producción de forma aislada y trazable.
+### Comparativa frente a Trunk-Based Development (TBD)
+| Criterio | GitFlow (Elegido) | Trunk-Based Development (TBD) |
+| :--- | :--- | :--- |
+| **Estructura de ramas** | `main`, `develop`, `feature/*`, `hotfix/*`. | Rama principal única (`main`) con ramas de vida muy corta. |
+| **Control de calidad** | Permite validar primero en `develop` y aplicar Quality Gates estrictos antes de promover a `main`. | Requiere *feature flags* maduros para evitar código incompleto en producción. |
+| **Justificación** | Garantiza trazabilidad auditada mediante Pull Requests y protege `main` con Rulesets antes de desplegar. | Descartado por priorizar velocidad directa sobre la separación entre integración y producción. |
 
 
 
@@ -86,6 +87,7 @@ El microservicio expone métricas internas y estado de salud a través de **Spri
 - **Salud (`http://localhost:8082/actuator/health`):** Verifica en tiempo real la conexión con **MariaDB** (`db_estadisticas`), espacio en disco y sondas `livenessState` / `readinessState`.
 - **Métricas Prometheus (`http://localhost:8082/actuator/prometheus`):** Recolectadas cada 10 segundos por **Prometheus** (`http://localhost:9090/targets`), permitiendo consultar disponibilidad (`up{job="estadisticasms"}`), tráfico HTTP y errores (`http_server_requests_seconds_count`), CPU (`process_cpu_usage`) y memoria JVM (`jvm_memory_used_bytes`).
 - **Logs operativos:** Persistidos en `logs/estadisticas-ms.log` para trazabilidad de arranque, consultas SQL y excepciones controladas.
+- **Dashboards Personalizados (`http://localhost:3000`):** Visualización gráfica en **Grafana** conectada a Prometheus (`docker-compose.observabilidad.yml`) para monitorear disponibilidad, latencia HTTP y consumo de memoria/CPU en tiempo real.
 
 ---
 
@@ -96,7 +98,7 @@ En cumplimiento con las normativas académicas de la asignatura **DOY0101 - Inge
 - Estructurar y estandarizar la documentación modular en Markdown y diagramas Mermaid.
 
 Todo el código fuente Java, la lógica de negocio, la configuración de pipelines CI/CD, los manifiestos de despliegue, la ejecución de pruebas y la captura de evidencias fueron desarrollados y validados íntegramente por el autor.
-
+Referencia institucional: https://bibliotecas.duoc.cl/ia
 ---
 
 ## 7. Reflexión Individual
