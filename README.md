@@ -91,6 +91,5 @@ Todo el código fuente Java, la lógica de negocio, la configuración de pipelin
 ---
 
 ## 7. Reflexión Individual
+Agradable ramo, conceptos nuevos para mi y nuevas funcionalidades.
 
-
-### Kevin Howard González
