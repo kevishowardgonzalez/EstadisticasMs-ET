@@ -1,0 +1,134 @@
+{
+    "editable": true,
+    "panels": [
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 8,
+                "x": 0,
+                "y": 0
+            },
+            "id": 1,
+            "options": {
+                "colorMode": "value",
+                "graphMode": "area",
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ]
+                }
+            },
+            "targets": [
+                {
+                    "expr": "up{job=\"estadisticasms\"}",
+                    "refId": "A"
+                }
+            ],
+            "title": "Disponibilidad estadisticasms",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 8,
+                "x": 8,
+                "y": 0
+            },
+            "id": 2,
+            "targets": [
+                {
+                    "expr": "process_cpu_usage{application=\"estadisticasms\"} * 100",
+                    "refId": "A"
+                }
+            ],
+            "title": "Uso de CPU (%)",
+            "type": "timeseries"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 8,
+                "x": 16,
+                "y": 0
+            },
+            "id": 3,
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "bytes"
+                }
+            },
+            "targets": [
+                {
+                    "expr": "sum(jvm_memory_used_bytes{application=\"estadisticasms\",area=\"heap\"})",
+                    "refId": "A"
+                }
+            ],
+            "title": "Memoria JVM Heap utilizada",
+            "type": "timeseries"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 0,
+                "y": 8
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "reqps"
+                }
+            },
+            "targets": [
+                {
+                    "expr": "sum(rate(http_server_requests_seconds_count{application=\"estadisticasms\",uri!=\"/actuator/prometheus\"}[5m]))",
+                    "refId": "A"
+                }
+            ],
+            "title": "Solicitudes HTTP por segundo",
+            "type": "timeseries"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 12,
+                "y": 8
+            },
+            "targets": [
+                {
+                    "expr": "sum(rate(logback_events_total{application=\"estadisticasms\",level=\"error\"}[5m]))",
+                    "refId": "A"
+                }
+            ],
+            "title": "Errores registrados por segundo",
+            "type": "timeseries"
+        }
+    ],
+    "schemaVersion": 39,
+    "time": {
+        "from": "now-15m",
+        "to": "now"
+    },
+    "title": "Observabilidad - estadisticasms (DOY0101)",
+    "uid": "estadisticasms-obs"
+}
