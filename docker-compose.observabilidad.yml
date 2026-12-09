@@ -16,6 +16,33 @@ services:
       - red-estadisticas
     restart: unless-stopped
 
+  loki:
+    image: grafana/loki:3.1.1
+    container_name: estadisticas-loki
+    ports:
+      - "3100:3100"
+    volumes:
+      - ./observabilidad/loki.yml:/etc/loki/local-config.yaml:ro
+      - loki_data:/loki
+    command: -config.file=/etc/loki/local-config.yaml
+    networks:
+      - red-estadisticas
+    restart: unless-stopped
+
+  alloy:
+    image: grafana/alloy:v1.4.2
+    container_name: estadisticas-alloy
+    volumes:
+      - ./observabilidad/config.alloy:/etc/alloy/config.alloy:ro
+      - ./logs:/var/log/estadisticas:ro
+      - alloy_data:/var/lib/alloy/data
+    command: run --storage.path=/var/lib/alloy/data /etc/alloy/config.alloy
+    depends_on:
+      - loki
+    networks:
+      - red-estadisticas
+    restart: unless-stopped
+
   grafana:
     image: grafana/grafana:11.1.4
     container_name: estadisticas-grafana
@@ -26,14 +53,20 @@ services:
       - GF_SECURITY_ADMIN_PASSWORD=admin
     volumes:
       - grafana_data:/var/lib/grafana
+      - ./observabilidad/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observabilidad/dashboard-estadisticasms.json:/var/lib/grafana/dashboards/dashboard-estadisticasms.json:ro
+      - ./observabilidad/dashboard-logs.json:/var/lib/grafana/dashboards/dashboard-logs.json:ro
     depends_on:
       - prometheus
+      - loki
     networks:
       - red-estadisticas
     restart: unless-stopped
 
 volumes:
   prometheus_data:
+  loki_data:
+  alloy_data:
   grafana_data:
 
 networks:

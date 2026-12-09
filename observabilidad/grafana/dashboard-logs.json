@@ -1,0 +1,76 @@
+{
+    "uid": "estadisticasms-logs",
+    "title": "Observabilidad - Logs estadisticasms",
+    "schemaVersion": 39,
+    "tags": [
+        "doy0101",
+        "logs",
+        "estadisticasms"
+    ],
+    "timezone": "browser",
+    "time": {
+        "from": "now-30m",
+        "to": "now"
+    },
+    "refresh": "10s",
+    "panels": [
+        {
+            "id": 1,
+            "type": "logs",
+            "title": "Logs completos de estadisticasms (Loki + Alloy)",
+            "datasource": {
+                "type": "loki",
+                "uid": "loki"
+            },
+            "gridPos": {
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 12
+            },
+            "options": {
+                "enableLogDetails": true,
+                "showLabels": true,
+                "showTime": true,
+                "sortOrder": "Descending",
+                "wrapLogMessage": true
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "expr": "{service=\"estadisticasms\"}",
+                    "queryType": "range"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "type": "logs",
+            "title": "Errores y advertencias (WARN / ERROR)",
+            "datasource": {
+                "type": "loki",
+                "uid": "loki"
+            },
+            "gridPos": {
+                "x": 0,
+                "y": 12,
+                "w": 24,
+                "h": 10
+            },
+            "options": {
+                "enableLogDetails": true,
+                "showLabels": true,
+                "showTime": true,
+                "sortOrder": "Descending",
+                "wrapLogMessage": true
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "expr": "{service=\"estadisticasms\"} |~ \"WARN|ERROR\"",
+                    "queryType": "range"
+                }
+            ]
+        }
+    ]
+}
