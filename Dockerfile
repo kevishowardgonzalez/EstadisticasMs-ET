@@ -8,9 +8,12 @@ RUN mvn clean package -DskipTests
 # Etapa 2: Imagen ligera final de ejecucion con usuario no-root
 FROM eclipse-temurin:21-jre
 WORKDIR /app
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
 RUN groupadd -r appgroup && useradd -r -g appgroup appuser
 COPY --from=build /app/target/*.jar app.jar
-RUN chown -R appuser:appgroup /app
+RUN mkdir -p /app/logs && chown -R appuser:appgroup /app
 USER appuser
 EXPOSE 8082
 ENTRYPOINT ["java", "-jar", "app.jar"]

@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: 'EstadisticasMs'
+    orgId: 1
+    folder: 'DOY0101 Observabilidad'
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards
