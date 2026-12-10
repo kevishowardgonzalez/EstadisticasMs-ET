@@ -1,13 +1,14 @@
-loki.source.file "estadisticas_ms" {
-  targets = [{
+local.file_match "estadisticas_files" {
+  path_targets = [{
     __path__ = "/var/log/estadisticas/estadisticas-ms.log",
     service  = "estadisticasms",
     project  = "EstadisticasMs-ET",
   }]
-  file_match {
-    enabled     = true
-    sync_period = "5s"
-  }
+  sync_period = "5s"
+}
+
+loki.source.file "estadisticas_ms" {
+  targets    = local.file_match.estadisticas_files.targets
   forward_to = [loki.write.local.receiver]
 }
 
